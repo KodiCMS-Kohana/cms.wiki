@@ -27,3 +27,28 @@
 
 	// 'news_mailing' - Код события
 	Email_Type::get('news_mailing')->send( array $post_data );
+
+## Создание почтового события из кода.
+
+	$email_type = ORM::factory('email_type', array('code' => 'email_type_code'));
+
+	if( ! $email_type->loaded())
+	{
+		$email_type
+			->values(array(
+				'code' => 'email_type_code', // Код события
+				'name' => 'Почтовое событие' // Название события
+			))
+			->create();
+	}
+
+	$email_type_fields = array(
+		'header' => 'Заголовк',
+		'desription' => 'Описание',
+		'....'	=> '...',
+		...
+	);
+
+	$email_type
+		->set('data', $email_type_fields)
+		->update();
